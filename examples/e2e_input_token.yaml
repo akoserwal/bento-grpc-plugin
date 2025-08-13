@@ -1,0 +1,23 @@
+input:
+  type: grpc
+  grpc:
+    address: 127.0.0.1:50051
+    consumer_id: demo-consumer
+    bearer_token: ${GRPC_BEARER_TOKEN}
+    auth_headers:
+      x-api-key: ${API_KEY}
+      x-tenant-id: demo-tenant
+    user_agent: bento-grpc/1.0
+    load_balancing_policy: pick_first
+    max_send_msg_bytes: 1048576
+    max_recv_msg_bytes: 1048576
+    keepalive_time: 30s
+    keepalive_timeout: 10s
+    keepalive_permit_without_stream: true
+    tls: {}
+
+output:
+  type: stdout
+  stdout: {}
+
+

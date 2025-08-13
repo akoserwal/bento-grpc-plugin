@@ -1,0 +1,41 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+bin/
+build/
+dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Coverage / profiles
+cover.out
+coverage.*
+profile.out
+
+# Editors/IDE
+.vscode/
+.idea/
+*.iml
+
+# Dependencies
+vendor/
+
+# Protobuf codegen (uncomment to ignore generated files)
+# pkg/pb/proto/*.pb.go
+# pkg/pb/proto/*_grpc.pb.go
+
+# Local env/logs/tmp
+.env
+.env.*
+*.log
+tmp/
+
+# Misc cache
+.cache/

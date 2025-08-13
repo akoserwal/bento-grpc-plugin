@@ -1,0 +1,28 @@
+input:
+  type: generate
+  generate:
+    count: 3
+    interval: 200ms
+    mapping: |
+      root = "secure-payload-" + uuid_v4()
+
+output:
+  type: grpc
+  grpc:
+    address: 127.0.0.1:50051
+    # Bearer token and static headers will be attached to each RPC
+    bearer_token: ${GRPC_BEARER_TOKEN}
+    auth_headers:
+      x-api-key: ${API_KEY}
+      x-tenant-id: demo-tenant
+    user_agent: bento-grpc/1.0
+    load_balancing_policy: pick_first
+    max_send_msg_bytes: 1048576
+    max_recv_msg_bytes: 1048576
+    keepalive_time: 30s
+    keepalive_timeout: 10s
+    keepalive_permit_without_stream: true
+    # Enable TLS with system roots (for custom roots/mTLS extend plugin TLS wiring)
+    tls: {}
+
+

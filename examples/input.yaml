@@ -1,0 +1,12 @@
+input:
+  grpc:
+    address: 127.0.0.1:50051
+    consumer_id: demo
+
+pipeline:
+  processors: []
+
+output:
+  stdout: {}
+
+

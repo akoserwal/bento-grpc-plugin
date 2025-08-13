@@ -1,0 +1,15 @@
+input:
+  type: generate
+  generate:
+    count: 5
+    interval: 250ms
+    mapping: |
+      root = "payload-" + uuid_v4()
+
+output:
+  type: grpc
+  grpc:
+    address: 127.0.0.1:50051
+    max_in_flight: 8
+
+
